@@ -147,6 +147,22 @@ dprint install typescript json markdown
 
 Note: `dprint config install` also works and is equivalent.
 
+### Installing Process Plugins Offline
+
+Before going offline, download the process plugin release's `plugin.json` and the zip archive for the target platform. Match the OS, architecture, and C library (such as glibc or musl on Linux). Verify that the archive matches the checksum in the manifest.
+
+Place both files in a directory such as `plugins/`. In `plugin.json`, change the platform's `reference` to the local archive path, relative to `plugin.json` (for example, `./plugin-linux-x86_64.zip`). Keep the platform's archive checksum as published.
+
+Compute the SHA-256 of the edited `plugin.json` (for example, `sha256sum plugins/plugin.json` on Linux). Use that checksum and the manifest path relative to the dprint configuration file:
+
+```jsonc
+{
+  "plugins": ["./plugins/plugin.json@<manifest-sha256>"]
+}
+```
+
+With both files in place, `dprint install` can set up the plugin from an empty cache. If the plugin calls a separate formatter, install that formatter on the offline machine as well.
+
 ### Updating Plugins via CLI
 
 Plugins can be updated to the latest version in the configuration file by running:
